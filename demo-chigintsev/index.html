@@ -57,7 +57,7 @@
     button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
     a:focus-visible, button:focus-visible { outline: 2px solid var(--c-cerulean); outline-offset: 2px; }
 
-    .wrap { width: var(--wide); margin: 0 auto; }
+    .wrap { width: 100%; max-width: 1180px; margin: 0 auto; }
 
     /* Thin scroll indicator */
     .scroll-rail { position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 120; pointer-events: none; background: rgba(4, 32, 46, 0.06); }
@@ -92,9 +92,12 @@
       position: sticky; top: 0; z-index: 80;
       background: var(--c-abyss);
       border-bottom: 1px solid rgba(152, 213, 238, 0.14);
+      padding-inline: 16px;
     }
+    @media (min-width: 920px) { .top-wrap { padding-inline: 28px; } }
     .topbar {
-      width: var(--wide);
+      width: 100%;
+      max-width: 1180px;
       margin: 0 auto;
       height: 56px;
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
@@ -174,7 +177,7 @@
       min-height: calc(100svh - 86px);
       display: flex;
       align-items: stretch;
-      padding: 20px 0 0;
+      padding: 20px 16px 0;
       position: relative;
       overflow: hidden;
     }
@@ -190,7 +193,7 @@
     @media (min-width: 920px) {
       .hero {
         min-height: calc(100svh - 92px);
-        padding: 32px 0 0;
+        padding: 32px 28px 0;
         align-items: flex-end;
       }
       .hero::after { height: 64px; }
@@ -275,7 +278,6 @@
       padding: 2px 0 2px 12px;
       border-left: 2px solid var(--c-sky);
       font-size: 12.5px; line-height: 1.52; color: var(--c-air);
-      text-shadow: 0 2px 16px rgba(4, 32, 46, 0.98);
       max-width: 158px;
     }
     @media (min-width: 410px) { .hero-quote { max-width: 172px; } }
@@ -286,7 +288,6 @@
         line-height: 1.62;
         padding: 4px 0 4px 18px;
         margin-bottom: 32px;
-        text-shadow: none;
       }
     }
 
@@ -365,9 +366,9 @@
     /* =====================================================================
        SECTION BASE (Alternating #EFF7FC, #E1F2FA, and Deep #0A3C55)
        ===================================================================== */
-    section.sec { padding: 56px 0; }
-    section.sec-tint { background: var(--c-air); padding: 56px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-    @media (min-width: 900px) { section.sec, section.sec-tint { padding: 84px 0; } }
+    section.sec { padding: 56px 16px; }
+    section.sec-tint { background: var(--c-air); padding: 56px 16px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    @media (min-width: 900px) { section.sec, section.sec-tint { padding: 84px 28px; } }
 
     .sec-head { margin-bottom: 26px; }
     @media (min-width: 900px) { .sec-head { margin-bottom: 36px; } }
@@ -561,9 +562,9 @@
     .sec-deep {
       background: var(--c-deep);
       color: #fff;
-      padding: 58px 0;
+      padding: 58px 16px;
     }
-    @media (min-width: 900px) { .sec-deep { padding: 84px 0; } }
+    @media (min-width: 900px) { .sec-deep { padding: 84px 28px; } }
     .sec-deep .sec-h2 { color: #fff; }
     .sec-deep .sec-sub { color: var(--c-mist); }
 
@@ -664,7 +665,7 @@
 
     footer {
       background: var(--c-abyss); color: var(--c-mist);
-      padding: 32px 0 36px; text-align: center; font-size: 12px;
+      padding: 32px 16px 36px; text-align: center; font-size: 12px;
     }
     footer strong { color: #fff; font-weight: 500; }
 
@@ -676,7 +677,7 @@
       z-index: 85; padding: 8px; border-radius: 16px;
       background: var(--c-abyss);
       border: 1px solid rgba(152, 213, 238, 0.22);
-      box-shadow: 0 14px 36px rgba(4, 32, 46, 0.34);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
       display: grid; grid-template-columns: 1fr auto auto; gap: 8px;
       transform: translateY(130%);
       transition: transform 320ms var(--spring);
@@ -701,7 +702,7 @@
       background: var(--c-abyss); color: #fff;
       padding: 12px 20px; border-radius: 10px;
       font-size: 13px; font-weight: 500; white-space: nowrap;
-      box-shadow: 0 14px 36px rgba(4, 32, 46, 0.3);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.26);
       transition: transform 240ms var(--spring), opacity 200ms;
       z-index: 140;
     }
