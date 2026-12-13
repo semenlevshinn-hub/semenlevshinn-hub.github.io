@@ -96,16 +96,18 @@
     .topbar {
       width: var(--wide);
       margin: 0 auto;
-      height: 62px;
-      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      height: 56px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
+    @media (min-width: 920px) { .topbar { height: 62px; gap: 14px; } }
     .brand {
       font-family: 'Jost', sans-serif;
-      font-size: 16px; font-weight: 500;
-      letter-spacing: 0.22em; text-transform: uppercase;
+      font-size: 14.5px; font-weight: 500;
+      letter-spacing: 0.2em; text-transform: uppercase;
       color: var(--c-air);
       white-space: nowrap;
     }
+    @media (min-width: 920px) { .brand { font-size: 16px; letter-spacing: 0.22em; } }
     .nav-desktop {
       display: none; gap: 28px;
       font-family: 'Manrope', sans-serif;
@@ -164,114 +166,141 @@
     }
 
     /* =====================================================================
-       HERO — KURBANOV EDITORIAL COMPOSITION (Seamless Portrait, Uncluttered First Screen)
+       HERO — KURBANOV EDITORIAL COMPOSITION (Large Seamless Portrait, Clean Screen)
        ===================================================================== */
     .hero {
       background: var(--c-abyss);
       color: #fff;
-      min-height: calc(100svh - 62px);
+      min-height: calc(100svh - 86px);
       display: flex;
       align-items: stretch;
-      padding: 28px 0 0;
+      padding: 20px 0 0;
       position: relative;
       overflow: hidden;
     }
+    .hero::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 112px;
+      background: linear-gradient(to top, var(--c-abyss) 18%, rgba(4, 32, 46, 0) 100%);
+      z-index: 3;
+      pointer-events: none;
+    }
     @media (min-width: 920px) {
-      .hero { padding: 36px 0 0; align-items: flex-end; }
+      .hero {
+        min-height: calc(100svh - 92px);
+        padding: 32px 0 0;
+        align-items: flex-end;
+      }
+      .hero::after { height: 64px; }
     }
 
     .hero-grid {
       position: relative;
-      display: grid;
-      grid-template-columns: 1fr;
-      align-items: end;
+      display: flex;
+      flex-direction: column;
       width: var(--wide);
       margin: 0 auto;
+      min-height: calc(100svh - 106px);
     }
     @media (min-width: 920px) {
-      .hero-grid { grid-template-columns: 1.02fr 0.98fr; gap: 24px; align-items: end; }
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+        align-items: end;
+        min-height: 0;
+      }
     }
 
     .hero-info {
       position: relative;
       z-index: 4;
-      align-self: start;
-      padding: 8px 0 36px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 4px 0 22px;
     }
     @media (min-width: 920px) {
-      .hero-info { align-self: center; padding: 20px 0 72px; }
+      .hero-info {
+        display: block;
+        align-self: center;
+        padding: 16px 0 72px;
+      }
     }
 
-    .hero-kicker {
-      font-family: 'Manrope', sans-serif;
-      font-size: 11px; font-weight: 500;
-      letter-spacing: 0.2em; text-transform: uppercase;
-      color: var(--c-sky);
-      margin-bottom: 12px;
-    }
     .hero-name {
       font-family: 'Jost', sans-serif;
-      font-size: clamp(42px, 11.2vw, 68px);
-      font-weight: 400; line-height: 0.94; letter-spacing: -0.02em;
+      font-size: clamp(29px, 8.2vw, 35px);
+      font-weight: 500; line-height: 1.05; letter-spacing: 0.04em;
       text-transform: uppercase;
       color: #FFFFFF;
       margin-bottom: 14px;
     }
-    .hero-slogan {
-      font-family: 'Manrope', sans-serif;
-      font-size: clamp(16px, 4.3vw, 22px);
-      font-weight: 400; line-height: 1.35;
-      color: var(--c-sky);
-      max-width: 380px;
-      margin-bottom: 18px;
+    @media (min-width: 920px) {
+      .hero-name {
+        font-size: clamp(48px, 5vw, 66px);
+        line-height: 0.98;
+        letter-spacing: 0.015em;
+        margin-bottom: 24px;
+      }
     }
-
-    /* Kurbanov-style Mobile Split: Pills + Quote Left, Seamless Portrait Right */
-    .hero-mobile-split {
-      position: relative;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-    }
-    @media (min-width: 920px) { .hero-mobile-split { display: block; } }
 
     .role-pills {
-      display: flex; flex-wrap: wrap; gap: 7px;
-      margin-bottom: 16px;
-      max-width: 240px;
+      display: flex; flex-wrap: wrap; gap: 6px;
+      max-width: 215px;
+      margin-bottom: 18px;
     }
-    @media (min-width: 920px) { .role-pills { max-width: 460px; gap: 9px; margin-bottom: 22px; } }
+    @media (min-width: 920px) {
+      .role-pills { max-width: 460px; gap: 9px; margin-bottom: 26px; }
+    }
 
     .role-pill {
-      padding: 6px 13px; border-radius: 999px;
+      padding: 5px 10px; border-radius: 999px;
       border: 1px solid rgba(152, 213, 238, 0.28);
       background: #062839;
       font-family: 'Manrope', sans-serif;
-      font-size: 12px; font-weight: 400; color: var(--c-air);
+      font-size: 11px; font-weight: 500; color: var(--c-air);
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+    @media (min-width: 920px) {
+      .role-pill { padding: 7px 14px; font-size: 12.5px; }
     }
 
     .hero-quote {
       position: relative;
-      padding: 14px 14px 14px 16px;
-      border-left: 1.5px solid var(--c-sky);
-      background: linear-gradient(90deg, rgba(10, 60, 85, 0.55) 0%, rgba(4, 32, 46, 0) 100%);
-      border-radius: 0 12px 12px 0;
-      font-size: 13px; line-height: 1.58; color: var(--c-air);
-      max-width: 215px;
-      margin-bottom: 20px;
+      padding: 2px 0 2px 12px;
+      border-left: 2px solid var(--c-sky);
+      font-size: 12.5px; line-height: 1.52; color: var(--c-air);
+      text-shadow: 0 2px 16px rgba(4, 32, 46, 0.98);
+      max-width: 158px;
     }
-    @media (min-width: 430px) { .hero-quote { max-width: 240px; } }
+    @media (min-width: 410px) { .hero-quote { max-width: 172px; } }
     @media (min-width: 920px) {
-      .hero-quote { max-width: 440px; font-size: 14.5px; padding: 18px 22px; margin-bottom: 30px; }
+      .hero-quote {
+        max-width: 430px;
+        font-size: 15px;
+        line-height: 1.62;
+        padding: 4px 0 4px 18px;
+        margin-bottom: 32px;
+        text-shadow: none;
+      }
     }
 
     .hero-ctas {
       position: relative; z-index: 5;
-      max-width: 250px;
+      width: 100%;
+      margin-top: auto;
+      padding-top: 24px;
     }
-    @media (min-width: 920px) { .hero-ctas { max-width: 310px; } }
+    @media (min-width: 920px) {
+      .hero-ctas { max-width: 310px; margin-top: 0; padding-top: 0; }
+    }
 
-    /* Seamless Full-Height Portrait (NO BOX FRAME, pure Kurbanov blend) */
+    /* Seamless Full-Height Portrait (Large, Unframed, Kurbanov Blend) */
     .hero-stage {
       position: relative;
       z-index: 2;
@@ -281,25 +310,25 @@
     @media (max-width: 919px) {
       .hero-stage {
         position: absolute;
-        right: -28px;
-        bottom: 0;
-        width: 255px;
-        height: 360px;
+        right: -76px;
+        bottom: 6px;
+        height: clamp(470px, 66svh, 585px);
+        width: auto;
       }
       .hero-stage img {
-        width: 100%;
         height: 100%;
-        object-fit: contain;
-        object-position: bottom right;
+        width: auto;
+        max-width: none;
+        display: block;
       }
     }
     @media (min-width: 920px) {
       .hero-stage {
         justify-content: center;
-        min-height: 620px;
+        min-height: 640px;
       }
       .hero-stage img {
-        height: clamp(560px, 80svh, 740px);
+        height: clamp(600px, 84svh, 770px);
         width: auto; max-width: 100%;
         object-fit: contain; object-position: bottom center;
       }
@@ -734,32 +763,28 @@
     <a href="https://n151526.yclients.ru/company/158277/personal/select-services?o=m412520" target="_blank" class="btn btn-light-solid">Записаться онлайн →</a>
   </aside>
 
-  <!-- HERO (Kurbanov Editorial Composition — Clean First Screen, Zero Frame Box) -->
+  <!-- HERO (Kurbanov Editorial Composition — Large Portrait, Clean First Screen) -->
   <section class="hero" id="top">
     <div class="wrap hero-grid">
       <div class="hero-info">
-        <div class="hero-kicker" id="heroCityKicker">Практика с 2015 · Челябинск · СПб</div>
-        <h1 class="hero-name">Александр<br>Чигинцев</h1>
-        <p class="hero-slogan">Помогаю телу без мистики и пустых процедур</p>
-
-        <div class="hero-mobile-split">
+        <div class="hero-top">
+          <h1 class="hero-name">Александр<br>Чигинцев</h1>
           <div class="role-pills">
             <span class="role-pill">Остеопат</span>
             <span class="role-pill">Реабилитолог</span>
             <span class="role-pill">Массажист</span>
             <span class="role-pill">Преподаватель</span>
           </div>
-
           <div class="hero-quote">
             Работаю руками и через движение. Разбираемся, что ограничивает тело, и собираем понятный план домой.
           </div>
+        </div>
 
-          <div class="hero-ctas">
-            <a id="heroBookBtn" href="https://n151526.yclients.ru/company/158277/personal/select-services?o=m412520" target="_blank" class="btn btn-light-solid" style="width:100%;">
-              Записаться на приём
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            </a>
-          </div>
+        <div class="hero-ctas">
+          <a id="heroBookBtn" href="https://n151526.yclients.ru/company/158277/personal/select-services?o=m412520" target="_blank" class="btn btn-light-solid" style="width:100%;">
+            <span id="heroBookLabel">Записаться на приём</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
         </div>
       </div>
 
@@ -1112,9 +1137,8 @@
         }
       });
       const isSpb = city === 'spb';
-      document.getElementById('heroCityKicker').textContent = isSpb
-        ? 'САНКТ-ПЕТЕРБУРГ · ЛИЧНЫЙ ПРИЁМ'
-        : 'ЧЕЛЯБИНСК · КОМСОМОЛЬСКИЙ ПР., 80';
+      const heroBookLabel = document.getElementById('heroBookLabel');
+      if (heroBookLabel) heroBookLabel.textContent = isSpb ? 'Записаться в СПб' : 'Записаться на приём';
       document.getElementById('heroBookBtn').href = isSpb ? TG_DIRECT : YCLIENTS_BASE;
       document.getElementById('dockBookBtn').href = isSpb ? TG_DIRECT : YCLIENTS_BASE;
       document.getElementById('dockBookBtn').textContent = isSpb ? 'Запись в СПб (Telegram)' : 'Записаться на приём';
