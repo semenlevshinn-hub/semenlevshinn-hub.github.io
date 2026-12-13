@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Александр Чигинцев — Демо-версия</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="description" content="Чигинцев Александр Владимирович — остеопат, реабилитолог и массажист в Челябинске (Комсомольский пр., 80). Практика с 2015 года, онлайн-запись." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Jost:wght@400;500;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Exact Pinned Palette "Небо" — Solid, Matte, Expensive Medical Editorial (ZERO liquid glass) */
+      --c-abyss:   #04202E;
+      --c-deep:    #0A3C55;
+      --c-ocean:   #0F5E83;
+      --c-cerulean:#1786B4;
+      --c-sky:     #4FB3DA;
+      --c-mist:    #98D5EE;
+      --c-air:     #E1F2FA;
+      --c-air-soft:#EFF7FC;
+      --c-white:   #FFFFFF;
+
+      --text-main: #04202E;
+      --text-sub:  #355466;
+      --border:    rgba(4, 32, 46, 0.12);
+      --border-hi: rgba(15, 94, 131, 0.34);
+
+      /* Motion Tokens (crisp, restrained) */
+      --spring: cubic-bezier(0.22, 1, 0.36, 1);
+      --gentle: cubic-bezier(0.16, 1, 0.3, 1);
+      --dur-fast: 180ms;
+      --dur-mid:  340ms;
+      --dur-slow: 600ms;
+
+      --wide: min(92vw, 1180px);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    ::selection { background: var(--c-mist); color: var(--c-abyss); }
+
+    body {
+      font-family: 'Golos Text', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--c-air-soft);
+      color: var(--text-main);
+      line-height: 1.56;
+      font-variant-numeric: tabular-nums;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 84px;
+    }
+    @media (min-width: 900px) { body { padding-bottom: 0; } }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--c-cerulean); outline-offset: 2px; }
+
+    .wrap { width: var(--wide); margin: 0 auto; }
+
+    /* Thin scroll indicator */
+    .scroll-rail { position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 120; pointer-events: none; background: rgba(4, 32, 46, 0.06); }
+    .scroll-fill { height: 100%; width: 100%; transform-origin: left center; transform: scaleX(0); background: var(--c-cerulean); }
+
+    /* Non-intrusive Studio Demo Protection Ribbon */
+    .demo-ribbon {
+      background: #02141e;
+      color: var(--c-mist);
+      border-bottom: 1px solid rgba(79, 179, 218, 0.24);
+      padding: 7px 14px;
+      text-align: center;
+      font-family: 'Manrope', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .demo-ribbon strong { color: #FFFFFF; font-weight: 600; }
+    .demo-ribbon a { color: var(--c-sky); text-decoration: underline; text-underline-offset: 3px; margin-left: 6px; }
+
+    /* Viewport reveal */
+    .rv {
+      opacity: 0; transform: translateY(16px);
+      transition: opacity var(--dur-slow) var(--gentle), transform var(--dur-slow) var(--gentle);
+    }
+    .rv.in { opacity: 1; transform: translateY(0); }
+
+    /* =====================================================================
+       SOLID MATTE HEADER (Clean, Architectural, Zero Glass Gimmicks)
+       ===================================================================== */
+    .top-wrap {
+      position: sticky; top: 0; z-index: 80;
+      background: var(--c-abyss);
+      border-bottom: 1px solid rgba(152, 213, 238, 0.14);
+    }
+    .topbar {
+      width: var(--wide);
+      margin: 0 auto;
+      height: 62px;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    }
+    .brand {
+      font-family: 'Jost', sans-serif;
+      font-size: 16px; font-weight: 500;
+      letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--c-air);
+      white-space: nowrap;
+    }
+    .nav-desktop {
+      display: none; gap: 28px;
+      font-family: 'Manrope', sans-serif;
+      font-size: 12px; font-weight: 500;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: #FFFFFF;
+    }
+    .nav-desktop a { opacity: 0.86; transition: opacity var(--dur-fast), color var(--dur-fast); }
+    .nav-desktop a:hover { opacity: 1; color: var(--c-sky); }
+    @media (min-width: 960px) { .nav-desktop { display: flex; } }
+
+    .top-right { display: flex; align-items: center; gap: 8px; }
+    .city-toggle {
+      display: inline-flex; padding: 3px; border-radius: 9px;
+      background: #06293B; border: 1px solid rgba(79, 179, 218, 0.22);
+    }
+    .city-opt {
+      padding: 6px 12px; border-radius: 6px;
+      font-family: 'Manrope', sans-serif;
+      font-size: 11.5px; font-weight: 500; letter-spacing: 0.04em;
+      color: var(--c-mist);
+      transition: background var(--dur-fast), color var(--dur-fast);
+    }
+    .city-opt.active { background: var(--c-ocean); color: #FFFFFF; }
+
+    .burger {
+      width: 36px; height: 36px; border-radius: 10px;
+      display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 5px;
+      background: var(--c-deep); border: 1px solid rgba(152, 213, 238, 0.2);
+    }
+    .burger span { width: 16px; height: 1.5px; background: var(--c-air); }
+    @media (min-width: 960px) { .burger { display: none; } }
+
+    /* Drawer */
+    .drawer-bg {
+      position: fixed; inset: 0; background: rgba(4, 32, 46, 0.62);
+      z-index: 100; opacity: 0; pointer-events: none; transition: opacity var(--dur-mid);
+    }
+    .drawer-bg.open { opacity: 1; pointer-events: auto; }
+    .drawer {
+      position: fixed; top: 0; right: 0; bottom: 0; width: min(320px, 84vw);
+      background: var(--c-abyss); color: #fff; z-index: 110; padding: 24px 22px;
+      transform: translateX(100%); transition: transform var(--dur-mid) var(--spring);
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+    .drawer-close {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: var(--c-deep); color: var(--c-air); display: grid; place-items: center;
+    }
+    .drawer-nav { display: grid; }
+    .drawer-nav a {
+      padding: 15px 0; border-bottom: 1px solid rgba(152, 213, 238, 0.14);
+      font-family: 'Jost', sans-serif; font-size: 19px; color: var(--c-air);
+    }
+
+    /* =====================================================================
+       HERO — KURBANOV EDITORIAL COMPOSITION (Seamless Portrait, Uncluttered First Screen)
+       ===================================================================== */
+    .hero {
+      background: var(--c-abyss);
+      color: #fff;
+      min-height: calc(100svh - 62px);
+      display: flex;
+      align-items: stretch;
+      padding: 28px 0 0;
+      position: relative;
+      overflow: hidden;
+    }
+    @media (min-width: 920px) {
+      .hero { padding: 36px 0 0; align-items: flex-end; }
+    }
+
+    .hero-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr;
+      align-items: end;
+      width: var(--wide);
+      margin: 0 auto;
+    }
+    @media (min-width: 920px) {
+      .hero-grid { grid-template-columns: 1.02fr 0.98fr; gap: 24px; align-items: end; }
+    }
+
+    .hero-info {
+      position: relative;
+      z-index: 4;
+      align-self: start;
+      padding: 8px 0 36px;
+    }
+    @media (min-width: 920px) {
+      .hero-info { align-self: center; padding: 20px 0 72px; }
+    }
+
+    .hero-kicker {
+      font-family: 'Manrope', sans-serif;
+      font-size: 11px; font-weight: 500;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--c-sky);
+      margin-bottom: 12px;
+    }
+    .hero-name {
+      font-family: 'Jost', sans-serif;
+      font-size: clamp(42px, 11.2vw, 68px);
+      font-weight: 400; line-height: 0.94; letter-spacing: -0.02em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      margin-bottom: 14px;
+    }
+    .hero-slogan {
+      font-family: 'Manrope', sans-serif;
+      font-size: clamp(16px, 4.3vw, 22px);
+      font-weight: 400; line-height: 1.35;
+      color: var(--c-sky);
+      max-width: 380px;
+      margin-bottom: 18px;
+    }
+
+    /* Kurbanov-style Mobile Split: Pills + Quote Left, Seamless Portrait Right */
+    .hero-mobile-split {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 920px) { .hero-mobile-split { display: block; } }
+
+    .role-pills {
+      display: flex; flex-wrap: wrap; gap: 7px;
+      margin-bottom: 16px;
+      max-width: 240px;
+    }
+    @media (min-width: 920px) { .role-pills { max-width: 460px; gap: 9px; margin-bottom: 22px; } }
+
+    .role-pill {
+      padding: 6px 13px; border-radius: 999px;
+      border: 1px solid rgba(152, 213, 238, 0.28);
+      background: #062839;
+      font-family: 'Manrope', sans-serif;
+      font-size: 12px; font-weight: 400; color: var(--c-air);
+    }
+
+    .hero-quote {
+      position: relative;
+      padding: 14px 14px 14px 16px;
+      border-left: 1.5px solid var(--c-sky);
+      background: linear-gradient(90deg, rgba(10, 60, 85, 0.55) 0%, rgba(4, 32, 46, 0) 100%);
+      border-radius: 0 12px 12px 0;
+      font-size: 13px; line-height: 1.58; color: var(--c-air);
+      max-width: 215px;
+      margin-bottom: 20px;
+    }
+    @media (min-width: 430px) { .hero-quote { max-width: 240px; } }
+    @media (min-width: 920px) {
+      .hero-quote { max-width: 440px; font-size: 14.5px; padding: 18px 22px; margin-bottom: 30px; }
+    }
+
+    .hero-ctas {
+      position: relative; z-index: 5;
+      max-width: 250px;
+    }
+    @media (min-width: 920px) { .hero-ctas { max-width: 310px; } }
+
+    /* Seamless Full-Height Portrait (NO BOX FRAME, pure Kurbanov blend) */
+    .hero-stage {
+      position: relative;
+      z-index: 2;
+      display: flex; justify-content: flex-end; align-items: flex-end;
+      pointer-events: none;
+    }
+    @media (max-width: 919px) {
+      .hero-stage {
+        position: absolute;
+        right: -28px;
+        bottom: 0;
+        width: 255px;
+        height: 360px;
+      }
+      .hero-stage img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        object-position: bottom right;
+      }
+    }
+    @media (min-width: 920px) {
+      .hero-stage {
+        justify-content: center;
+        min-height: 620px;
+      }
+      .hero-stage img {
+        height: clamp(560px, 80svh, 740px);
+        width: auto; max-width: 100%;
+        object-fit: contain; object-position: bottom center;
+      }
+    }
+    .hero-stage img { display: block; transition: transform 0.2s linear; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 15px 22px; border-radius: 10px;
+      font-family: 'Manrope', sans-serif;
+      font-size: 13.5px; font-weight: 600; letter-spacing: 0.03em;
+      transition: transform var(--dur-fast) var(--spring), background var(--dur-fast), border-color var(--dur-fast), color var(--dur-fast);
+    }
+    .btn:active { transform: scale(0.98); }
+
+    .btn-light-solid { background: var(--c-air); color: var(--c-abyss); }
+    .btn-light-solid:hover { background: #ffffff; transform: translateY(-1px); }
+
+    .btn-deep-solid {
+      background: var(--c-deep); color: var(--c-air);
+      border: 1px solid rgba(152, 213, 238, 0.28);
+    }
+    .btn-deep-solid:hover { background: var(--c-ocean); border-color: var(--c-sky); color: #fff; }
+
+    .btn-dark-solid { background: var(--c-abyss); color: #fff; }
+    .btn-dark-solid:hover { background: var(--c-deep); transform: translateY(-1px); }
+
+    .btn-outline-dark {
+      background: var(--c-white); color: var(--c-abyss);
+      border: 1px solid var(--border-hi);
+    }
+    .btn-outline-dark:hover { border-color: var(--c-abyss); background: var(--c-air); }
+
+    /* =====================================================================
+       SECTION BASE (Alternating #EFF7FC, #E1F2FA, and Deep #0A3C55)
+       ===================================================================== */
+    section.sec { padding: 56px 0; }
+    section.sec-tint { background: var(--c-air); padding: 56px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    @media (min-width: 900px) { section.sec, section.sec-tint { padding: 84px 0; } }
+
+    .sec-head { margin-bottom: 26px; }
+    @media (min-width: 900px) { .sec-head { margin-bottom: 36px; } }
+    .sec-h2 {
+      font-family: 'Jost', sans-serif;
+      font-size: clamp(28px, 6.2vw, 42px);
+      font-weight: 500; line-height: 1.08; letter-spacing: -0.02em;
+      color: var(--c-abyss); margin-bottom: 8px;
+    }
+    .sec-sub { font-size: 14.5px; color: var(--text-sub); max-width: 56ch; }
+
+    /* =====================================================================
+       SECTION 2 — APPROACH SPLIT CAROUSEL (01 / 04)
+       ===================================================================== */
+    .approach-card {
+      background: var(--c-white);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      overflow: hidden;
+      display: grid; grid-template-columns: 1fr;
+      box-shadow: 0 14px 36px rgba(4, 32, 46, 0.06);
+    }
+    @media (min-width: 860px) { .approach-card { grid-template-columns: 1.08fr 1fr; min-height: 410px; } }
+
+    .app-media { position: relative; aspect-ratio: 16 / 10; background: var(--c-air); overflow: hidden; }
+    @media (min-width: 860px) { .app-media { aspect-ratio: auto; height: 100%; } }
+    .app-media img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: opacity 200ms ease, transform 500ms var(--gentle);
+    }
+    .app-media img.fading { opacity: 0.25; transform: scale(1.02); }
+
+    .app-body {
+      padding: 24px 22px 26px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 24px;
+    }
+    @media (min-width: 860px) { .app-body { padding: 40px 38px; } }
+
+    .app-copy { transition: opacity 180ms ease, transform 240ms var(--spring); }
+    .app-copy.exiting { opacity: 0; transform: translateY(6px); }
+    .app-step-lbl { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--c-ocean); margin-bottom: 8px; }
+    .app-title { font-family: 'Jost', sans-serif; font-size: clamp(23px, 5vw, 30px); font-weight: 500; line-height: 1.15; color: var(--c-abyss); margin-bottom: 10px; }
+    .app-text { font-size: 14.5px; color: var(--text-sub); line-height: 1.65; }
+
+    .app-nav { display: flex; align-items: center; gap: 14px; }
+    .app-cnt { font-size: 13.5px; font-weight: 600; white-space: nowrap; color: var(--c-abyss); }
+    .app-cnt span { color: var(--text-sub); font-weight: 400; }
+    .app-bars { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+    .app-bar { height: 3px; border-radius: 99px; background: rgba(4, 32, 46, 0.12); transition: background 240ms; }
+    .app-bar.on { background: var(--c-ocean); }
+    .app-arrows { display: flex; gap: 8px; }
+    .arr {
+      width: 40px; height: 40px; border-radius: 10px;
+      border: 1px solid var(--border-hi);
+      display: grid; place-items: center; color: var(--c-abyss); background: var(--c-white);
+      transition: background var(--dur-fast), color var(--dur-fast), border-color var(--dur-fast);
+    }
+    .arr.solid, .arr:hover { background: var(--c-abyss); color: #fff; border-color: var(--c-abyss); }
+
+    /* =====================================================================
+       SECTION 3 — INTERACTIVE BODY PAIN MAP + WORKING TELEGRAM HASHTAGS
+       ===================================================================== */
+    .zones-shell {
+      background: var(--c-white);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 24px 18px;
+      display: grid; grid-template-columns: 1fr; gap: 24px;
+      box-shadow: 0 16px 40px rgba(4, 32, 46, 0.06);
+    }
+    @media (min-width: 880px) {
+      .zones-shell { grid-template-columns: 330px 1fr; padding: 36px 38px; gap: 40px; align-items: center; }
+    }
+
+    .body-plate {
+      position: relative; height: 320px; border-radius: 20px;
+      background: var(--c-abyss);
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    @media (min-width: 880px) { .body-plate { height: 400px; } }
+    .body-svg { height: 90%; width: auto; }
+
+    .hotspot {
+      position: absolute; width: 28px; height: 28px; margin: -14px 0 0 -14px;
+      border-radius: 50%;
+      background: var(--c-deep);
+      border: 2px solid var(--c-mist);
+      display: grid; place-items: center;
+      transition: transform 240ms var(--spring), background 200ms, border-color 200ms;
+      z-index: 4;
+    }
+    .hotspot::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--c-air); }
+    .hotspot::before {
+      content: ""; position: absolute; inset: -6px; border-radius: 50%;
+      border: 1.5px solid rgba(152, 213, 238, 0.45);
+      animation: pulseRing 2.3s ease-out infinite;
+    }
+    .hotspot.active { background: var(--c-sky); border-color: #fff; transform: scale(1.24); }
+    .hotspot.active::after { background: var(--c-abyss); }
+    @keyframes pulseRing {
+      0% { transform: scale(0.85); opacity: 0.75; }
+      100% { transform: scale(1.65); opacity: 0; }
+    }
+
+    .zone-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 18px; }
+    .z-chip {
+      padding: 8px 14px; border-radius: 10px;
+      font-size: 12.5px; font-weight: 500;
+      background: var(--c-air-soft); border: 1px solid var(--border);
+      color: var(--text-sub);
+      transition: background var(--dur-fast), color var(--dur-fast), border-color var(--dur-fast);
+    }
+    .z-chip.active { background: var(--c-abyss); color: #fff; border-color: var(--c-abyss); }
+
+    .zone-detail { transition: opacity 180ms ease, transform 240ms var(--spring); }
+    .zone-detail.exiting { opacity: 0; transform: translateY(6px); }
+    .zd-hash { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .hash-link {
+      font-size: 12px; font-weight: 500; color: var(--c-ocean);
+      padding: 5px 11px; border-radius: 8px;
+      background: var(--c-air); border: 1px solid rgba(15, 94, 131, 0.2);
+      transition: background 180ms, color 180ms;
+    }
+    .hash-link:hover { background: var(--c-ocean); color: #fff; }
+    .zd-title { font-family: 'Jost', sans-serif; font-size: 26px; font-weight: 500; color: var(--c-abyss); margin-bottom: 8px; }
+    .zd-desc { font-size: 14.5px; color: var(--text-sub); line-height: 1.64; margin-bottom: 16px; }
+    .zd-note {
+      padding: 13px 15px; border-radius: 12px;
+      background: var(--c-air-soft); border: 1px solid var(--border);
+      font-size: 13px; color: var(--c-abyss); margin-bottom: 18px;
+    }
+    .zd-actions { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    @media (min-width: 540px) { .zd-actions { grid-template-columns: 1fr 1fr; } }
+
+    /* =====================================================================
+       SECTION 4 — SERVICES & PRICES (Direct Pre-Selected YClients Links)
+       ===================================================================== */
+    .srv-tabs {
+      display: inline-flex; padding: 4px; border-radius: 12px;
+      background: var(--c-white); border: 1px solid var(--border);
+      margin-bottom: 22px; flex-wrap: wrap; gap: 4px;
+    }
+    .srv-tab {
+      padding: 8px 16px; border-radius: 9px;
+      font-size: 12.5px; font-weight: 500; color: var(--text-sub);
+      transition: background var(--dur-fast), color var(--dur-fast);
+    }
+    .srv-tab.active { background: var(--c-abyss); color: #fff; }
+
+    .srv-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 780px) { .srv-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; } }
+
+    .srv-card {
+      background: var(--c-white);
+      border: 1px solid var(--border);
+      border-radius: 20px; padding: 22px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      transition: transform 240ms var(--spring), border-color 200ms, box-shadow 240ms ease;
+    }
+    .srv-card:hover { border-color: var(--c-cerulean); box-shadow: 0 14px 32px rgba(4, 32, 46, 0.08); }
+    .srv-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 8px; }
+    .srv-name { font-family: 'Jost', sans-serif; font-size: 21px; font-weight: 500; color: var(--c-abyss); line-height: 1.18; }
+    .srv-dur {
+      padding: 4px 10px; border-radius: 8px;
+      background: var(--c-air); color: var(--c-deep);
+      font-size: 11.5px; font-weight: 500; white-space: nowrap;
+    }
+    .srv-price { font-family: 'Jost', sans-serif; font-size: 25px; font-weight: 600; color: var(--c-ocean); margin-bottom: 10px; }
+    .srv-short { font-size: 13.5px; color: var(--text-sub); line-height: 1.58; margin-bottom: 14px; }
+    .srv-more-body {
+      display: none; font-size: 13px; color: var(--text-sub); line-height: 1.62;
+      padding: 12px 14px; border-radius: 10px; background: var(--c-air-soft); margin-bottom: 14px;
+    }
+    .srv-card.expanded .srv-more-body { display: block; }
+    .srv-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-top: 12px; border-top: 1px solid var(--border); }
+    .srv-toggle { font-size: 12.5px; font-weight: 500; color: var(--c-ocean); }
+    .srv-book {
+      padding: 10px 18px; border-radius: 10px;
+      background: var(--c-abyss); color: #fff;
+      font-size: 12.5px; font-weight: 600;
+      transition: background var(--dur-fast), transform var(--dur-fast) var(--spring);
+    }
+    .srv-book:hover { background: var(--c-ocean); transform: translateY(-1px); }
+
+    .med-disclaimer { margin-top: 16px; font-size: 12px; color: var(--text-sub); text-align: center; }
+
+    /* =====================================================================
+       SECTION 5 — DEEP PETROL BAND (#0A3C55): PROGRAMS, CERTS & TRAINING
+       ===================================================================== */
+    .sec-deep {
+      background: var(--c-deep);
+      color: #fff;
+      padding: 58px 0;
+    }
+    @media (min-width: 900px) { .sec-deep { padding: 84px 0; } }
+    .sec-deep .sec-h2 { color: #fff; }
+    .sec-deep .sec-sub { color: var(--c-mist); }
+
+    .prog-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 820px) { .prog-grid { grid-template-columns: repeat(2, 1fr); gap: 18px; } }
+    .prog-card {
+      border-radius: 20px; padding: 26px 24px;
+      background: var(--c-abyss);
+      border: 1px solid rgba(152, 213, 238, 0.16);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+      transition: transform 220ms var(--spring), border-color 200ms;
+    }
+    .prog-card:hover { transform: translateY(-2px); border-color: var(--c-sky); }
+    .prog-tag { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--c-sky); margin-bottom: 8px; }
+    .prog-card h3 { font-family: 'Jost', sans-serif; font-size: 24px; font-weight: 400; color: #fff; margin-bottom: 8px; line-height: 1.15; }
+    .prog-card p { font-size: 14px; color: var(--c-air); opacity: 0.84; line-height: 1.62; }
+    .prog-link {
+      display: inline-flex; align-items: center; justify-content: space-between;
+      padding-top: 14px; border-top: 1px solid rgba(152, 213, 238, 0.16);
+      font-size: 13px; font-weight: 500; color: var(--c-mist);
+    }
+    .prog-link:hover { color: #fff; }
+
+    /* =====================================================================
+       SECTION 6 — EXPERIENCE & REAL REVIEWS
+       ===================================================================== */
+    .trust-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+    @media (min-width: 880px) { .trust-grid { grid-template-columns: 0.92fr 1.08fr; gap: 24px; } }
+    .trust-card {
+      background: var(--c-white); border: 1px solid var(--border);
+      border-radius: 24px; padding: 26px 24px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 20px;
+    }
+    .edu-top { display: flex; align-items: center; gap: 14px; }
+    .edu-ava {
+      width: 64px; height: 64px; border-radius: 16px; overflow: hidden;
+      flex-shrink: 0; border: 1px solid var(--border); background: var(--c-abyss);
+    }
+    .edu-ava img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
+    .edu-list { display: grid; gap: 14px; }
+    .edu-row { display: grid; grid-template-columns: 58px 1fr; gap: 12px; align-items: baseline; }
+    .edu-yr { font-family: 'Jost', sans-serif; font-size: 16px; font-weight: 600; color: var(--c-ocean); }
+    .edu-tx { font-size: 13.5px; color: var(--text-sub); line-height: 1.56; }
+
+    .rev-head { display: flex; justify-content: space-between; align-items: center; }
+    .rev-stars { color: var(--c-ocean); font-size: 15px; letter-spacing: 2px; }
+    .rev-src { font-size: 12px; color: var(--text-sub); }
+    .rev-body { transition: opacity 180ms ease, transform 220ms var(--spring); min-height: 118px; margin-top: 18px; }
+    .rev-body.exiting { opacity: 0; transform: translateY(6px); }
+    .rev-quote { font-size: 15.5px; line-height: 1.65; color: var(--c-abyss); margin-bottom: 12px; }
+    .rev-author { font-size: 13px; font-weight: 600; color: var(--c-ocean); }
+
+    /* =====================================================================
+       SECTION 7 — LOCATION, 33-SEC VIDEO & ALL SOCIALS
+       ===================================================================== */
+    .loc-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+    @media (min-width: 900px) { .loc-grid { grid-template-columns: 1fr 1fr; gap: 24px; } }
+
+    .video-card {
+      background: var(--c-abyss); color: #fff;
+      border-radius: 24px; padding: 22px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+    }
+    .video-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .video-title { font-family: 'Jost', sans-serif; font-size: 20px; font-weight: 400; color: #fff; }
+    .video-badge { font-size: 11.5px; padding: 4px 10px; border-radius: 8px; background: var(--c-deep); color: var(--c-mist); }
+    .video-wrap { border-radius: 16px; overflow: hidden; background: #02121b; aspect-ratio: 9 / 12; max-height: 410px; }
+    .video-wrap video { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .addr-card {
+      background: var(--c-white); border: 1px solid var(--border);
+      border-radius: 24px; padding: 24px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+    }
+    .addr-title { font-family: 'Jost', sans-serif; font-size: 26px; font-weight: 500; color: var(--c-abyss); line-height: 1.15; }
+    .addr-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .a-chip {
+      padding: 7px 12px; border-radius: 9px;
+      background: var(--c-air); color: var(--c-abyss);
+      font-size: 12.5px;
+    }
+    .a-chip strong { font-weight: 600; }
+
+    .map-frame { height: 220px; border-radius: 16px; overflow: hidden; border: 1px solid var(--border); }
+    .map-frame iframe { width: 100%; height: 100%; border: 0; }
+
+    .socials-grid { margin-top: 20px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    @media (min-width: 720px) { .socials-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (min-width: 1020px) { .socials-grid { grid-template-columns: repeat(6, 1fr); } }
+    .soc-tile {
+      background: var(--c-white); border: 1px solid var(--border);
+      border-radius: 14px; padding: 14px 12px; text-align: center;
+      font-size: 13px; font-weight: 500; color: var(--c-abyss);
+      transition: transform var(--dur-fast) var(--spring), border-color var(--dur-fast), background var(--dur-fast);
+    }
+    .soc-tile:hover { transform: translateY(-2px); border-color: var(--c-ocean); background: var(--c-air); }
+    .soc-tile small { display: block; font-size: 11px; font-weight: 400; color: var(--text-sub); margin-top: 2px; }
+
+    footer {
+      background: var(--c-abyss); color: var(--c-mist);
+      padding: 32px 0 36px; text-align: center; font-size: 12px;
+    }
+    footer strong { color: #fff; font-weight: 500; }
+
+    /* =====================================================================
+       SOLID MOBILE BOTTOM BAR (No Cheap Glass)
+       ===================================================================== */
+    .mobile-dock {
+      position: fixed; left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom));
+      z-index: 85; padding: 8px; border-radius: 16px;
+      background: var(--c-abyss);
+      border: 1px solid rgba(152, 213, 238, 0.22);
+      box-shadow: 0 14px 36px rgba(4, 32, 46, 0.34);
+      display: grid; grid-template-columns: 1fr auto auto; gap: 8px;
+      transform: translateY(130%);
+      transition: transform 320ms var(--spring);
+    }
+    .mobile-dock.visible { transform: translateY(0); }
+    @media (min-width: 900px) { .mobile-dock { display: none; } }
+
+    .dock-primary {
+      padding: 13px 16px; border-radius: 10px;
+      background: var(--c-air); color: var(--c-abyss);
+      font-size: 13.5px; font-weight: 600; text-align: center;
+    }
+    .dock-icon {
+      width: 46px; height: 46px; border-radius: 10px;
+      background: var(--c-deep); color: var(--c-air);
+      display: grid; place-items: center;
+    }
+
+    .toast {
+      position: fixed; bottom: 82px; left: 50%;
+      transform: translateX(-50%) translateY(90px); opacity: 0;
+      background: var(--c-abyss); color: #fff;
+      padding: 12px 20px; border-radius: 10px;
+      font-size: 13px; font-weight: 500; white-space: nowrap;
+      box-shadow: 0 14px 36px rgba(4, 32, 46, 0.3);
+      transition: transform 240ms var(--spring), opacity 200ms;
+      z-index: 140;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+      .rv { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="scroll-rail" aria-hidden="true"><div class="scroll-fill" id="scrollFill"></div></div>
+
+  <div class="demo-ribbon">
+    <strong>ДЕМО-ВЕРСИЯ</strong> · Превью для Александра Чигинцева
+  </div>
+
+  <!-- Solid Header -->
+  <div class="top-wrap">
+    <header class="topbar">
+      <a href="#top" class="brand">CHIGINTSEV</a>
+      <nav class="nav-desktop" aria-label="Разделы">
+        <a href="#approach">Как проходит приём</a>
+        <a href="#zones">Зоны боли</a>
+        <a href="#services">Услуги и цены</a>
+        <a href="#programs">Программы</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#location">Адрес</a>
+      </nav>
+      <div class="top-right">
+        <div class="city-toggle" role="group" aria-label="Город приёма">
+          <button class="city-opt active" data-city="chelyabinsk">Челябинск</button>
+          <button class="city-opt" data-city="spb">СПб</button>
+        </div>
+        <button class="burger" id="openDrawer" aria-label="Меню"><span></span><span></span></button>
+      </div>
+    </header>
+  </div>
+
+  <!-- Mobile Drawer -->
+  <div class="drawer-bg" id="drawerBg"></div>
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Меню">
+    <div>
+      <div class="drawer-head">
+        <div class="brand">CHIGINTSEV</div>
+        <button class="drawer-close" id="closeDrawer" aria-label="Закрыть">✕</button>
+      </div>
+      <nav class="drawer-nav">
+        <a href="#approach" class="d-link">Как проходит приём</a>
+        <a href="#zones" class="d-link">Зоны боли и упражнения</a>
+        <a href="#services" class="d-link">Услуги и цены</a>
+        <a href="#programs" class="d-link">Курсы и сертификаты</a>
+        <a href="#reviews" class="d-link">Опыт и отзывы</a>
+        <a href="#location" class="d-link">Как добраться</a>
+      </nav>
+    </div>
+    <a href="https://n151526.yclients.ru/company/158277/personal/select-services?o=m412520" target="_blank" class="btn btn-light-solid">Записаться онлайн →</a>
+  </aside>
+
+  <!-- HERO (Kurbanov Editorial Composition — Clean First Screen, Zero Frame Box) -->
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div class="hero-info">
+        <div class="hero-kicker" id="heroCityKicker">Практика с 2015 · Челябинск · СПб</div>
+        <h1 class="hero-name">Александр<br>Чигинцев</h1>
+        <p class="hero-slogan">Помогаю телу без мистики и пустых процедур</p>
+
+        <div class="hero-mobile-split">
+          <div class="role-pills">
+            <span class="role-pill">Остеопат</span>
+            <span class="role-pill">Реабилитолог</span>
+            <span class="role-pill">Массажист</span>
+            <span class="role-pill">Преподаватель</span>
+          </div>
+
+          <div class="hero-quote">
+            Работаю руками и через движение. Разбираемся, что ограничивает тело, и собираем понятный план домой.
+          </div>
+
+          <div class="hero-ctas">
+            <a id="heroBookBtn" href="https://n151526.yclients.ru/company/158277/personal/select-services?o=m412520" target="_blank" class="btn btn-light-solid" style="width:100%;">
+              Записаться на приём
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-stage">
+        <img id="heroPortrait" src="assets/doctor-seamless.png" alt="Александр Чигинцев — остеопат, реабилитолог, массажист" />
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: HOW AN APPOINTMENT WORKS (01 / 04) -->
+  <section class="sec rv" id="approach">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="sec-h2">Как проходит приём</h2>
+        <p class="sec-sub">Четыре шага на каждой встрече, чтобы вы понимали, что мы делаем и зачем.</p>
+      </div>
+
+      <div class="approach-card">
+        <div class="app-media">
+          <img id="appImg" src="assets/osteo.png" alt="Приём Александра Чигинцева" />
+        </div>
+        <div class="app-body">
+          <div class="app-copy" id="appCopy"></div>
+          <div class="app-nav">
+            <div class="app-cnt" id="appCnt">01 <span>/ 04</span></div>
+            <div class="app-bars" id="appBars"></div>
+            <div class="app-arrows">
+              <button class="arr" id="appPrev" aria-label="Назад">←</button>
+              <button class="arr solid" id="appNext" aria-label="Вперёд">→</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: INTERACTIVE BODY ZONES + WORKING TELEGRAM HASHTAGS -->
+  <section class="sec-tint rv" id="zones">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="sec-h2">Выберите зону, которая беспокоит</h2>
+        <p class="sec-sub">Нажмите на точку на схеме или вкладку. Открою короткий разбор и прямую ссылку на упражнения по хэштегу в канале @chigintsev.</p>
+      </div>
+
+      <div class="zones-shell">
+        <div class="body-plate">
+          <svg class="body-svg" viewBox="0 0 180 360" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="90" cy="40" r="24" stroke="#98D5EE" stroke-width="1.5" opacity="0.8"/>
+            <path d="M90 64V80" stroke="#98D5EE" stroke-width="1.5" opacity="0.8"/>
+            <path d="M46 94C54 82 70 80 90 80C110 80 126 82 134 94L148 168C149 175 144 180 138 179C132 178 128 173 126 166L118 118V192L126 322C126 332 119 338 112 338C105 338 100 331 100 322L94 222H86L80 322C80 331 75 338 68 338C61 338 54 332 54 322L62 192V118L54 166C52 173 48 178 42 179C36 180 31 175 32 168L46 94Z" fill="rgba(79, 179, 218, 0.08)" stroke="#98D5EE" stroke-width="1.5" stroke-linejoin="round" opacity="0.85"/>
+            <line x1="90" y1="84" x2="90" y2="196" stroke="#4FB3DA" stroke-width="1" stroke-dasharray="3 4" opacity="0.6"/>
+          </svg>
+
+          <button class="hotspot active" data-zone="neck" style="left:50%; top:23%;" aria-label="Шея и плечи"></button>
+          <button class="hotspot" data-zone="breath" style="left:58%; top:35%;" aria-label="Дыхание"></button>
+          <button class="hotspot" data-zone="back" style="left:45%; top:42%;" aria-label="Спина"></button>
+          <button class="hotspot" data-zone="lower" style="left:50%; top:53%;" aria-label="Поясница и крестец"></button>
+          <button class="hotspot" data-zone="knee" style="left:43%; top:72%;" aria-label="Колено"></button>
+          <button class="hotspot" data-zone="foot" style="left:58%; top:89%;" aria-label="Стопа и дети"></button>
+        </div>
+
+        <div>
+          <div class="zone-chips">
+            <button class="z-chip active" data-zone="neck">Шея и плечи</button>
+            <button class="z-chip" data-zone="lower">Поясница и крестец</button>
+            <button class="z-chip" data-zone="back">Спина</button>
+            <button class="z-chip" data-zone="breath">Дыхание</button>
+            <button class="z-chip" data-zone="knee">Колено</button>
+            <button class="z-chip" data-zone="foot">Стопа и дети</button>
+          </div>
+          <div class="zone-detail" id="zoneDetail"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: SERVICES & DIRECT PRE-SELECTED YCLIENTS LINKS -->
+  <section class="sec rv" id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="sec-h2">Услуги и стоимость</h2>
+        <p class="sec-sub">Нажмите «Записаться» на нужной услуге. Она сразу откроется отмеченной в YClients, останется выбрать удобное время.</p>
+      </div>
+
+      <div class="srv-tabs" id="srvTabs">
+        <button class="srv-tab active" data-cat="all">Все (6)</button>
+        <button class="srv-tab" data-cat="osteo">Остеопатия и дети</button>
+        <button class="srv-tab" data-cat="massage">Массаж</button>
+      </div>
+
+      <div class="srv-grid" id="srvGrid"></div>
+      <p class="med-disclaimer">Имеются противопоказания. Необходима консультация специалиста.</p>
+    </div>
+  </section>
+
+  <!-- SECTION 5: DEEP PETROL BAND — PROGRAMS, CERTS & TRAINING -->
+  <section class="sec-deep rv" id="programs">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="sec-h2">Упражнения дома, обучение и сертификаты</h2>
+        <p class="sec-sub">Короткие программы для самостоятельных занятий, подарочные сертификаты и курсы для массажистов.</p>
+      </div>
+
+      <div class="prog-grid">
+        <article class="prog-card">
+          <div>
+            <div class="prog-tag">Бесплатно · 7 дней</div>
+            <h3>Марафон «Живое тело за неделю»</h3>
+            <p>Занятия по 5–7 минут в день. Простые упражнения, которые можно делать дома без оборудования.</p>
+          </div>
+          <a href="https://t.me/chigintsev/1115" target="_blank" class="prog-link"><span>Открыть в навигации канала</span><span>→</span></a>
+        </article>
+
+        <article class="prog-card">
+          <div>
+            <div class="prog-tag">Мини-курс</div>
+            <h3>«Лёгкое тело за 300 секунд»</h3>
+            <p>Короткий комплекс на 5 минут после рабочего дня. Если не уверены, подойдёт ли он вам, напишите в личку. Отвечу без навязывания.</p>
+          </div>
+          <a href="https://t.me/doc_chigintsev" target="_blank" class="prog-link"><span>Написать @doc_chigintsev</span><span>→</span></a>
+        </article>
+
+        <article class="prog-card">
+          <div>
+            <div class="prog-tag">Подарочный сертификат</div>
+            <h3>Сертификат на приём или массаж</h3>
+            <p>Можно оформить на остеопатический приём или любой формат массажа из прайса.</p>
+          </div>
+          <a href="https://vk.ru/@doc_chigintsev-sertifikat" target="_blank" class="prog-link"><span>Условия сертификата во ВК</span><span>→</span></a>
+        </article>
+
+        <article class="prog-card">
+          <div>
+            <div class="prog-tag">Для специалистов</div>
+            <h3>Обучение массажу и работа с МФР</h3>
+            <p>Преподаю массаж практикующим специалистам, разбираю подбор ролла для МФР и базовые техники восстановления.</p>
+          </div>
+          <a href="https://t.me/s/chigintsev?q=%23%D0%BC%D1%84%D1%80" target="_blank" class="prog-link"><span>Материалы #мфр в канале</span><span>→</span></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: EXPERIENCE & REAL REVIEWS -->
+  <section class="sec-tint rv" id="reviews">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="sec-h2">Образование и отзывы</h2>
+        <p class="sec-sub">Документы об обучении и реальные отзывы пациентов из YClients и ВКонтакте.</p>
+      </div>
+
+      <div class="trust-grid">
+        <div class="trust-card">
+          <div>
+            <div class="edu-top">
+              <div class="edu-ava"><img src="assets/kids.png" alt="Александр Владимирович Чигинцев" /></div>
+              <div>
+                <div style="font-family:'Jost',sans-serif; font-size:21px; font-weight:500; color:var(--c-abyss);">Чигинцев Александр</div>
+                <div style="font-size:12.5px; color:var(--c-ocean);">Владимирович · Остеопат, реабилитолог</div>
+              </div>
+            </div>
+
+            <div class="edu-list" style="margin-top:22px;">
+              <div class="edu-row"><div class="edu-yr">2015</div><div class="edu-tx">Начал работать с болями в опорно-двигательном аппарате и спортивными травмами.</div></div>
+              <div class="edu-row"><div class="edu-yr">2019</div><div class="edu-tx">Открыл частную практику в Челябинске: остеопатия, реабилитация (в том числе после инсультов), детский приём 0–6.</div></div>
+              <div class="edu-row"><div class="edu-yr">Сейчас</div><div class="edu-tx">Личный приём в Челябинске, выездные приёмы в Санкт-Петербурге, обучение массажистов и канал @chigintsev.</div></div>
+            </div>
+          </div>
+
+          <a href="https://vk.ru/album-156037007_248324259" target="_blank" class="btn btn-outline-dark" style="width:100%;">
+            Дипломы и сертификаты во ВК ↗
+          </a>
+        </div>
+
+        <div class="trust-card">
+          <div>
+            <div class="rev-head">
+              <div class="rev-stars">★★★★★</div>
+              <div class="rev-src">YClients · рейтинг 5.0</div>
+            </div>
+            <div class="rev-body" id="revBody"></div>
+          </div>
+
+          <div>
+            <div class="app-nav" style="margin-bottom:16px;">
+              <div class="app-cnt" id="revCnt">01 <span>/ 05</span></div>
+              <div class="app-bars" id="revBars" style="grid-template-columns:repeat(5,1fr);"></div>
+              <div class="app-arrows">
+                <button class="arr" id="revPrev" aria-label="Предыдущий отзыв">←</button>
+                <button class="arr solid" id="revNext" aria-label="Следующий отзыв">→</button>
+              </div>
+            </div>
+
+            <a href="https://vk.ru/topic-156037007_38515145?offset=0" target="_blank" class="btn btn-outline-dark" style="width:100%;">
+              Все отзывы во ВКонтакте →
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 7: LOCATION, 33-SEC VIDEO & ALL CONTACTS -->
+  <section class="sec rv" id="location">
+    <div class="wrap">
+      <div class="sec-head" style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:16px;">
+        <div>
+          <h2 class="sec-h2">Как добраться и записаться</h2>
+          <p class="sec-sub" id="locSub">Челябинск: короткое видео от входа с улицы, чтобы сразу найти нужную дверь.</p>
+        </div>
+        <div class="city-toggle" style="background:var(--c-air); border-color:var(--border);" role="group" aria-label="Город в контактах">
+          <button class="city-opt active" data-city="chelyabinsk" style="color:var(--text-sub);">Челябинск</button>
+          <button class="city-opt" data-city="spb" style="color:var(--text-sub);">Санкт-Петербург</button>
+        </div>
+      </div>
+
+      <div class="loc-grid">
+        <div class="video-card" id="videoBlock">
+          <div class="video-head">
+            <div class="video-title">Видео: вход в кабинет</div>
+            <span class="video-badge">0:33</span>
+          </div>
+          <div class="video-wrap">
+            <video src="assets/route.mp4" poster="assets/route-poster.jpg" controls playsinline preload="metadata"></video>
+          </div>
+          <div style="font-size:12.5px; color:var(--c-mist);">
+            Вход справа от кофейни «Дело не в кофе». Домофон <strong style="color:#fff;">1597</strong>, 2 этаж, офис 20.
+          </div>
+        </div>
+
+        <div class="addr-card">
+          <div>
+            <div style="font-size:11px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:var(--c-ocean); margin-bottom:6px;" id="addrEyebrow">Кабинет в Челябинске</div>
+            <div class="addr-title" id="addrTitle">Комсомольский пр., д. 80</div>
+            <div style="font-size:13.5px; color:var(--text-sub); margin-top:4px; margin-bottom:14px;" id="addrSub">ЖК «Король Плаза». Вход справа от кофейни «Дело не в кофе».</div>
+
+            <div class="addr-chips" id="addrChips">
+              <span class="a-chip">Домофон: <strong>1597</strong></span>
+              <span class="a-chip"><strong>2 этаж · Офис 20</strong></span>
+              <span class="a-chip">Пн–Пт, Вс <strong>10:00–20:00</strong></span>
+            </div>
+          </div>
+
+          <div class="map-frame" id="mapFrame">
+            <iframe
+              src="https://yandex.ru/map-widget/v1/?text=%D0%A7%D0%B5%D0%BB%D1%8F%D0%B1%D0%B8%D0%BD%D1%81%D0%BA%2C%20%D0%9A%D0%BE%D0%BC%D1%81%D0%BE%D0%BC%D0%BE%D0%BB%D1%8C%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%2C%2080&z=16"
+              loading="lazy"
+              title="Челябинск, Комсомольский проспект, 80">
+            </iframe>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <a id="routeBtn" href="https://yandex.ru/maps/?text=%D0%A7%D0%B5%D0%BB%D1%8F%D0%B1%D0%B8%D0%BD%D1%81%D0%BA%2C%20%D0%9A%D0%BE%D0%BC%D1%81%D0%BE%D0%BC%D0%BE%D0%BB%D1%8C%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%2C%2080" target="_blank" class="btn btn-dark-solid" style="padding:13px 14px; font-size:13px;">Построить маршрут</a>
+            <button class="btn btn-outline-dark" id="saveVcfFooter" style="padding:13px 14px; font-size:13px;">Сохранить контакт +</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="socials-grid">
+        <a href="https://t.me/doc_chigintsev" target="_blank" class="soc-tile">Telegram<small>@doc_chigintsev</small></a>
+        <a href="https://t.me/chigintsev/1115" target="_blank" class="soc-tile">Навигация ТГ<small>@chigintsev</small></a>
+        <a href="https://wa.me/79320117041" target="_blank" class="soc-tile">WhatsApp<small>Написать</small></a>
+        <a href="https://vk.com/doc_chigintsev" target="_blank" class="soc-tile">ВКонтакте<small>Сообщество</small></a>
+        <a href="https://vk.ru/app5708398_-156037007" target="_blank" class="soc-tile">Запись ВК<small>Приложение</small></a>
+        <a href="tel:+79320117041" class="soc-tile">Позвонить<small>+7 932 011-70-41</small></a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <strong>Чигинцев Александр Владимирович</strong> · Остеопатия, реабилитация и массаж<br />
+      г. Челябинск, Комсомольский проспект, 80 (оф. 20) · Санкт-Петербург<br />
+      <span style="display:inline-block; margin-top:10px; opacity:0.65;">Демонстрационная версия</span>
+    </div>
+  </footer>
+
+  <!-- Solid Mobile Bottom Action Bar -->
+  <div class="mobile-dock" id="mobileDock">
+    <a id="dockBookBtn" href="https://n151526.yclients.ru/company/158277/personal/select-services?o=m412520" target="_blank" class="dock-primary">Записаться на приём</a>
+    <a href="https://t.me/doc_chigintsev" target="_blank" class="dock-icon" aria-label="Telegram @doc_chigintsev">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2L15 22L11 13L2 9L22 2Z"/></svg>
+    </a>
+    <button class="dock-icon" id="saveVcfDock" aria-label="Сохранить контакт">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+    </button>
+  </div>
+
+  <div class="toast" id="toast">Контакт Александра Чигинцева (.vcf) готов</div>
+
+  <script>
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const YCLIENTS_BASE = 'https://n151526.yclients.ru/company/158277/personal/select-services?o=m412520';
+    const TG_DIRECT = 'https://t.me/doc_chigintsev';
+
+    // Verified direct YClients URLs — each pre-checks the exact service checkbox automatically
+    const SERVICE_BOOK_URLS = {
+      osteo:   'https://n151526.yclients.ru/company/158277/personal/select-services?o=m412520s5340537',
+      kids:    'https://n151526.yclients.ru/company/158277/personal/select-services?o=m412520s13255675',
+      back40:  'https://n151526.yclients.ru/company/158277/personal/select-services?o=m412520s5910673',
+      body60:  'https://n151526.yclients.ru/company/158277/personal/select-services?o=m412520s5910671',
+      body90:  'https://n151526.yclients.ru/company/158277/personal/select-services?o=m412520s6336781',
+      body120: 'https://n151526.yclients.ru/company/158277/personal/select-services?o=m412520s17828527'
+    };
+
+    // 1. Scroll progress + subtle portrait parallax + mobile dock
+    const scrollFill = document.getElementById('scrollFill');
+    const heroPortrait = document.getElementById('heroPortrait');
+    const mobileDock = document.getElementById('mobileDock');
+    function onScroll() {
+      const y = window.scrollY;
+      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      scrollFill.style.transform = `scaleX(${Math.min(1, y / max)})`;
+      mobileDock.classList.toggle('visible', y > 360);
+      if (!prefersReduced && y < 700) {
+        heroPortrait.style.transform = `translateY(${y * 0.05}px)`;
+      }
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // 2. Drawer
+    const drawer = document.getElementById('drawer');
+    const drawerBg = document.getElementById('drawerBg');
+    function setDrawer(open) {
+      drawer.classList.toggle('open', open);
+      drawerBg.classList.toggle('open', open);
+      document.body.style.overflow = open ? 'hidden' : '';
+    }
+    document.getElementById('openDrawer').addEventListener('click', () => setDrawer(true));
+    document.getElementById('closeDrawer').addEventListener('click', () => setDrawer(false));
+    drawerBg.addEventListener('click', () => setDrawer(false));
+    document.querySelectorAll('.d-link').forEach(a => a.addEventListener('click', () => setDrawer(false)));
+    window.addEventListener('keydown', e => { if (e.key === 'Escape') setDrawer(false); });
+
+    // 3. Reveal once: true
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+    // 4. City Switcher (keeps both top and bottom switchers synced)
+    function setCity(city) {
+      document.querySelectorAll('.city-opt').forEach(b => {
+        const on = b.dataset.city === city;
+        b.classList.toggle('active', on);
+        if (b.closest('#location')) {
+          b.style.background = on ? '#04202E' : 'transparent';
+          b.style.color = on ? '#FFFFFF' : '#355466';
+        }
+      });
+      const isSpb = city === 'spb';
+      document.getElementById('heroCityKicker').textContent = isSpb
+        ? 'САНКТ-ПЕТЕРБУРГ · ЛИЧНЫЙ ПРИЁМ'
+        : 'ЧЕЛЯБИНСК · КОМСОМОЛЬСКИЙ ПР., 80';
+      document.getElementById('heroBookBtn').href = isSpb ? TG_DIRECT : YCLIENTS_BASE;
+      document.getElementById('dockBookBtn').href = isSpb ? TG_DIRECT : YCLIENTS_BASE;
+      document.getElementById('dockBookBtn').textContent = isSpb ? 'Запись в СПб (Telegram)' : 'Записаться на приём';
+
+      const videoBlock = document.getElementById('videoBlock');
+      const mapFrame = document.getElementById('mapFrame');
+      if (isSpb) {
+        videoBlock.style.display = 'none';
+        mapFrame.style.display = 'none';
+        document.getElementById('locSub').textContent = 'Даты ближайших выездных приёмов в Санкт-Петербурге — в чате записи и в личке Telegram.';
+        document.getElementById('addrEyebrow').textContent = 'Выездной приём · Санкт-Петербург';
+        document.getElementById('addrTitle').textContent = 'Запись на ближайшие даты в СПб';
+        document.getElementById('addrSub').textContent = 'Напишите Александру в Telegram. Он добавит вас в чат по приёму в Санкт-Петербурге и подскажет свободные окна.';
+        document.getElementById('addrChips').innerHTML = `
+          <span class="a-chip">Остеопатический приём</span>
+          <span class="a-chip">Telegram: <strong>@doc_chigintsev</strong></span>
+        `;
+        document.getElementById('routeBtn').textContent = 'Написать по СПб →';
+        document.getElementById('routeBtn').href = TG_DIRECT;
+      } else {
+        videoBlock.style.display = '';
+        mapFrame.style.display = '';
+        document.getElementById('locSub').textContent = 'Челябинск: короткое видео от входа с улицы, чтобы сразу найти нужную дверь.';
+        document.getElementById('addrEyebrow').textContent = 'Кабинет в Челябинске';
+        document.getElementById('addrTitle').textContent = 'Комсомольский пр., д. 80';
+        document.getElementById('addrSub').textContent = 'ЖК «Король Плаза». Вход справа от кофейни «Дело не в кофе».';
+        document.getElementById('addrChips').innerHTML = `
+          <span class="a-chip">Домофон: <strong>1597</strong></span>
+          <span class="a-chip"><strong>2 этаж · Офис 20</strong></span>
+          <span class="a-chip">Пн–Пт, Вс <strong>10:00–20:00</strong></span>
+        `;
+        document.getElementById('routeBtn').textContent = 'Построить маршрут';
+        document.getElementById('routeBtn').href = 'https://yandex.ru/maps/?text=%D0%A7%D0%B5%D0%BB%D1%8F%D0%B1%D0%B8%D0%BD%D1%81%D0%BA%2C%20%D0%9A%D0%BE%D0%BC%D1%81%D0%BE%D0%BC%D0%BE%D0%BB%D1%8C%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%2C%2080';
+      }
+    }
+    document.querySelectorAll('.city-opt').forEach(b => b.addEventListener('click', () => setCity(b.dataset.city)));
+    setCity('chelyabinsk');
+
+    // 5. Approach Carousel (plain human language per avoid-ai-writing)
+    const APPROACH = [
+      {
+        step: 'Шаг 01 · Опрос', img: 'assets/osteo.png',
+        title: 'Разбираемся в жалобах',
+        text: 'Расспрошу, что именно беспокоит, какие у вас нагрузки, были ли травмы или операции. На повторном приёме проверяем, что изменилось с прошлого раза.'
+      },
+      {
+        step: 'Шаг 02 · Оценка', img: 'assets/back.png',
+        title: 'Смотрю, как вы двигаетесь',
+        text: 'Проверяю подвижность суставов, спины и шеи. Ищу причину напряжения, а не просто разминаю место, где болит.'
+      },
+      {
+        step: 'Шаг 03 · Приём', img: 'assets/cabinet.png',
+        title: 'Мягкие мануальные техники',
+        text: 'Работаю руками с комфортной для вас интенсивностью. Тёплый кабинет, одноразовые простыни и гипоаллергенное масло.'
+      },
+      {
+        step: 'Шаг 04 · Домой', img: 'assets/kids.png',
+        title: 'Упражнения на дом',
+        text: 'Даю конкретные упражнения и объясняю, зачем каждое из них. Сколько встреч потребуется, обсудим на месте по отклику тела.'
+      }
+    ];
+    let appIdx = 0;
+    const appCopy = document.getElementById('appCopy');
+    const appImg = document.getElementById('appImg');
+    function renderApproach(immediate = false) {
+      const s = APPROACH[appIdx];
+      const apply = () => {
+        appImg.src = s.img;
+        appImg.classList.remove('fading');
+        appCopy.innerHTML = `<div class="app-step-lbl">${s.step}</div><h3 class="app-title">${s.title}</h3><p class="app-text">${s.text}</p>`;
+        appCopy.classList.remove('exiting');
+        document.getElementById('appCnt').innerHTML = `0${appIdx + 1} <span>/ 0${APPROACH.length}</span>`;
+        document.getElementById('appBars').innerHTML = APPROACH.map((_, i) => `<div class="app-bar ${i <= appIdx ? 'on' : ''}"></div>`).join('');
+      };
+      if (immediate || prefersReduced) { apply(); return; }
+      appCopy.classList.add('exiting'); appImg.classList.add('fading');
+      setTimeout(apply, 170);
+    }
+    document.getElementById('appPrev').addEventListener('click', () => { appIdx = (appIdx - 1 + APPROACH.length) % APPROACH.length; renderApproach(); });
+    document.getElementById('appNext').addEventListener('click', () => { appIdx = (appIdx + 1) % APPROACH.length; renderApproach(); });
+    renderApproach(true);
+
+    // 6. Interactive Body Zones with WORKING Telegram Hashtag Search + Direct Post Links
+    const tgSearch = tag => `https://t.me/s/chigintsev?q=${encodeURIComponent('#' + tag)}`;
+    const ZONES = {
+      neck: {
+        tags: [
+          { label: '#упражнениядляшеи (10)', url: tgSearch('упражнениядляшеи') },
+          { label: '#упражнениядляплеча (2)', url: tgSearch('упражнениядляплеча') }
+        ],
+        primaryUrl: tgSearch('упражнениядляшеи'),
+        primaryLabel: 'Открыть #упражнениядляшеи →',
+        directPostUrl: 'https://t.me/chigintsev/1104',
+        title: 'Шея и плечи',
+        desc: 'Если к вечеру «каменеют» плечи, тянет шею от компьютера или беспокоят головные боли напряжения. На приёме снимаем зажим и возвращаем нормальный объём движений.',
+        note: 'По кнопке ниже откроется подборка постов по хэштегу #упражнениядляшеи в канале @chigintsev.'
+      },
+      lower: {
+        tags: [
+          { label: '#упражнениядляпоясницы (3)', url: tgSearch('упражнениядляпоясницы') },
+          { label: '#мфр (4)', url: tgSearch('мфр') }
+        ],
+        primaryUrl: tgSearch('упражнениядляпоясницы'),
+        primaryLabel: 'Открыть #упражнениядляпоясницы →',
+        directPostUrl: 'https://t.me/chigintsev/773',
+        title: 'Поясница и крестец',
+        desc: 'Тянущая боль в пояснице, протрузии, остеохондроз, восстановление после нагрузок или родов (после осмотра у гинеколога). Работаю бережно, без резких манипуляций.',
+        note: 'По кнопке сразу открываются посты по хэштегу #упражнениядляпоясницы@chigintsev.'
+      },
+      back: {
+        tags: [
+          { label: '#упражнениядляспины (6)', url: tgSearch('упражнениядляспины') },
+          { label: '#полезноевидео (20)', url: tgSearch('полезноевидео') }
+        ],
+        primaryUrl: tgSearch('упражнениядляспины'),
+        primaryLabel: 'Открыть #упражнениядляспины →',
+        directPostUrl: 'https://t.me/chigintsev/993',
+        title: 'Спина и грудной отдел',
+        desc: 'Скованность между лопатками и усталость после сидячей работы или спорта. Подходит для остеопатического приёма (60 мин) или массажа спины (40 мин).',
+        note: 'В канале 6 постов с разборами по хэштегу #упражнениядляспины@chigintsev.'
+      },
+      breath: {
+        tags: [
+          { label: '#дыхание', url: tgSearch('дыхание') },
+          { label: '#советы (7)', url: tgSearch('советы') }
+        ],
+        primaryUrl: tgSearch('дыхание'),
+        primaryLabel: 'Открыть #дыхание →',
+        directPostUrl: 'https://t.me/chigintsev/1115',
+        title: 'Дыхание и диафрагма',
+        desc: 'Поверхностное дыхание и зажатая грудная клетка часто поддерживают напряжение в шее и пояснице. Разбираем простые дыхательные упражнения на приёме и в канале.',
+        note: 'Собрано в рубрике #дыхание и шпаргалках канала @chigintsev.'
+      },
+      knee: {
+        tags: [
+          { label: '#колено (4)', url: tgSearch('колено') },
+          { label: '#шпаргалки (7)', url: tgSearch('шпаргалки') }
+        ],
+        primaryUrl: tgSearch('колено'),
+        primaryLabel: 'Открыть #колено →',
+        directPostUrl: 'https://t.me/chigintsev/920',
+        title: 'Колени и суставы',
+        desc: 'Боль при ходьбе, приседаниях или после тренировок. Смотрю работу всей ноги от стопы до таза, а также помогаю восстановиться после травм, когда врач разрешил нагрузку.',
+        note: 'В канале 4 разбора по хэштегу #колено@chigintsev.'
+      },
+      foot: {
+        tags: [
+          { label: '#стопа (3)', url: tgSearch('стопа') },
+          { label: 'Навигация канала', url: 'https://t.me/chigintsev/1115' }
+        ],
+        primaryUrl: tgSearch('стопа'),
+        primaryLabel: 'Открыть #стопа →',
+        directPostUrl: 'https://t.me/chigintsev/661',
+        title: 'Стопа и детский приём (0–6)',
+        desc: 'От опоры на стопу зависит нагрузка на колени, таз и спину. Принимаю взрослых и веду бережный остеопатический приём детей от 0 до 6 лет.',
+        note: 'Переходите сразу на посты #стопа@chigintsev или в общую навигацию канала.'
+      }
+    };
+
+    const zoneDetail = document.getElementById('zoneDetail');
+    function mountZone(key, immediate = false) {
+      document.querySelectorAll('[data-zone]').forEach(el => el.classList.toggle('active', el.dataset.zone === key));
+      const z = ZONES[key];
+      const apply = () => {
+        zoneDetail.innerHTML = `
+          <div class="zd-hash">
+            ${z.tags.map(t => `<a class="hash-link" href="${t.url}" target="_blank">${t.label}</a>`).join('')}
+          </div>
+          <h3 class="zd-title">${z.title}</h3>
+          <p class="zd-desc">${z.desc}</p>
+          <div class="zd-note">${z.note}</div>
+          <div class="zd-actions">
+            <a href="${z.primaryUrl}" target="_blank" class="btn btn-dark-solid" style="padding:13px 16px; font-size:13px;">${z.primaryLabel}</a>
+            <a href="${z.directPostUrl}" target="_blank" class="btn btn-outline-dark" style="padding:13px 16px; font-size:13px;">Пост в Telegram ↗</a>
+          </div>
+        `;
+        zoneDetail.classList.remove('exiting');
+      };
+      if (immediate || prefersReduced) { apply(); return; }
+      zoneDetail.classList.add('exiting');
+      setTimeout(apply, 160);
+    }
+    document.querySelectorAll('[data-zone]').forEach(el => el.addEventListener('click', () => mountZone(el.dataset.zone)));
+    mountZone('neck', true);
+
+    // 7. Real Services with Verified Pre-Selected YClients Links
+    const SERVICES = [
+      {
+        id: 'osteo', cat: 'osteo', name: 'Остеопатический приём', dur: '1 ч', price: '6 500 ₽',
+        short: 'Основная встреча для первичного и повторного визита: опрос, оценка движений, мягкие мануальные техники и упражнения на дом.',
+        more: 'Подходит при напряжении и скованности в шее, спине, суставах, после нагрузок или травм (с разрешения врача), а также для восстановления после родов (после осмотра у гинеколога).'
+      },
+      {
+        id: 'kids', cat: 'osteo', name: 'Детский приём (0–6 лет)', dur: '1 ч', price: '4 500 ₽',
+        short: 'Спокойный остеопатический приём для малышей и дошкольников.',
+        more: 'Оценка осанки, стоп и подвижности, ответы на вопросы родителей и понятные рекомендации домой.'
+      },
+      {
+        id: 'back40', cat: 'massage', name: 'Массаж спины, 40 минут', dur: '40 мин', price: '4 000 ₽',
+        short: 'Классический массаж спины, шеи и плеч. Подходит, если к вечеру устаёт спина и «каменеют» плечи после сидячей работы.',
+        more: 'Перед началом расспрошу о самочувствии и найду зоны наибольшего напряжения. Тёплый кабинет, одноразовая простынь, гипоаллергенное масло.'
+      },
+      {
+        id: 'body60', cat: 'massage', name: 'Массаж всего тела, 60 минут', dur: '1 ч', price: '5 000 – 5 500 ₽',
+        short: 'Классический массаж спины, шеи, рук и ног. Отдых и восстановление после рабочих или спортивных нагрузок.',
+        more: 'Подбираем комфортную интенсивность. Спокойная музыка, чистые полотенца, гипоаллергенное масло.'
+      },
+      {
+        id: 'body90', cat: 'massage', name: 'Массаж всего тела, 90 минут', dur: '1.5 ч', price: '7 500 ₽',
+        short: 'Неспешный массаж всего тела, когда нужно больше времени на каждую зону. Хорошо после тренировок и напряжённой недели.',
+        more: 'Подробная проработка всех зон без спешки. По желанию добавим эфирные масла.'
+      },
+      {
+        id: 'body120', cat: 'massage', name: 'Массаж всего тела, 120 минут', dur: '2 ч', price: '9 500 ₽',
+        short: 'Два часа на всё тело без спешки. Для глубокого отдыха и восстановления после больших нагрузок.',
+        more: 'Полная проработка от стоп до шеи в спокойном темпе.'
+      }
+    ];
+
+    function renderServices(cat) {
+      const list = cat === 'all' ? SERVICES : SERVICES.filter(s => s.cat === cat);
+      const grid = document.getElementById('srvGrid');
+      grid.innerHTML = list.map(s => `
+        <article class="srv-card">
+          <div>
+            <div class="srv-top">
+              <h3 class="srv-name">${s.name}</h3>
+              <span class="srv-dur">${s.dur}</span>
+            </div>
+            <div class="srv-price">${s.price}</div>
+            <p class="srv-short">${s.short}</p>
+            <div class="srv-more-body">${s.more}</div>
+          </div>
+          <div class="srv-foot">
+            <button class="srv-toggle" type="button">Подробнее +</button>
+            <a href="${SERVICE_BOOK_URLS[s.id]}" target="_blank" class="srv-book">Записаться →</a>
+          </div>
+        </article>
+      `).join('');
+
+      grid.querySelectorAll('.srv-toggle').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const card = btn.closest('.srv-card');
+          const open = card.classList.toggle('expanded');
+          btn.textContent = open ? 'Свернуть −' : 'Подробнее +';
+        });
+      });
+    }
+    document.querySelectorAll('#srvTabs .srv-tab').forEach(b => {
+      b.addEventListener('click', () => {
+        document.querySelectorAll('#srvTabs .srv-tab').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        renderServices(b.dataset.cat);
+      });
+    });
+    renderServices('all');
+
+    // 8. Real Reviews
+    const REVIEWS = [
+      { author: 'Игорь', text: '«Александр очень помог! Разобрались с болью в колене — всё объяснил понятно и по делу.»' },
+      { author: 'Николай Прасол', text: '«Уже после двух сеансов я и моя спина чувствуем себя замечательно.»' },
+      { author: 'Роза', text: '«Были с мужем на первичной консультации по поводу правостороннего гемипареза. Александр Владимирович был доброжелателен, подробно объяснил процесс реабилитации и составили график дальнейших посещений.»' },
+      { author: 'Ирина', text: '«Пришла с больной спиной, упорхала чуть ли не пешком до Ленинского. Ваши услуги как всегда на высоте. Я вернусь!»' },
+      { author: 'Артём Манаков', text: '«С кайфом — разобрали мои проблемные зоны, объяснили, что делать дома, чтобы улучшить и поддерживать тело в оптимальном состоянии.»' }
+    ];
+    let revIdx = 0;
+    const revBody = document.getElementById('revBody');
+    function renderRev(immediate = false) {
+      const r = REVIEWS[revIdx];
+      const apply = () => {
+        revBody.innerHTML = `<p class="rev-quote">${r.text}</p><div class="rev-author">— ${r.author}</div>`;
+        revBody.classList.remove('exiting');
+        document.getElementById('revCnt').innerHTML = `0${revIdx + 1} <span>/ 0${REVIEWS.length}</span>`;
+        document.getElementById('revBars').innerHTML = REVIEWS.map((_, i) => `<div class="app-bar ${i <= revIdx ? 'on' : ''}"></div>`).join('');
+      };
+      if (immediate || prefersReduced) { apply(); return; }
+      revBody.classList.add('exiting');
+      setTimeout(apply, 160);
+    }
+    document.getElementById('revPrev').addEventListener('click', () => { revIdx = (revIdx - 1 + REVIEWS.length) % REVIEWS.length; renderRev(); });
+    document.getElementById('revNext').addEventListener('click', () => { revIdx = (revIdx + 1) % REVIEWS.length; renderRev(); });
+    renderRev(true);
+
+    // 9. Real vCard (.vcf)
+    function downloadVcf() {
+      const vcf = [
+        'BEGIN:VCARD',
+        'VERSION:3.0',
+        'N:Чигинцев;Александр;Владимирович;;',
+        'FN:Александр Чигинцев — Остеопат',
+        'ORG:Кабинет Александра Чигинцева',
+        'TITLE:Остеопат, реабилитолог, массажист',
+        'TEL;TYPE=CELL:+79320117041',
+        'ADR;TYPE=WORK:;;ул. Комсомольский проспект, д. 80, оф. 20;Челябинск;;;Россия',
+        'URL:https://t.me/doc_chigintsev',
+        'NOTE:Домофон 1597, 2 этаж, оф. 20. Онлайн-запись: https://n151526.yclients.ru/company/158277/personal/select-services?o=m412520',
+        'END:VCARD'
+      ].join('\r\n');
+
+      const blob = new Blob([vcf], { type: 'text/vcard;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Alexander_Chigintsev.vcf';
+      a.click();
+      URL.revokeObjectURL(url);
+
+      const t = document.getElementById('toast');
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2500);
+    }
+    ['saveVcfFooter', 'saveVcfDock'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('click', downloadVcf);
+    });
+  </script>
+</body>
+</html>
